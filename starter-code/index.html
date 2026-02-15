@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audiophile Ecommerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Manrope', sans-serif;
+}
+
+body {
+    background-color: #FFFFFF;
+}
+
+.container {
+    max-width: 1110px;
+    margin: 0 auto;
+}
+
+.navbar {
+    background-color: #191919;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 0;
+}
+
+.logo {
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 34px;
+}
+
+.nav-links a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.nav-links a:hover {
+    color: #D87D4A;
+}
+
+.hero-section {
+    background-color: #191919;
+    background-image: url('assets/home/desktop/image-hero.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 760px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-info {
+    margin-left: -760px;
+    max-width: 400px;
+}
+
+.overline {
+    color: #D87D4A;
+    letter-spacing: 10px;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.hero-info h1 {
+    color: #FFFFFF;
+    font-size: 56px;
+    line-height: 58px;
+    margin-bottom: 24px;
+}
+
+.hero-text {
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 40px;
+    line-height: 25px;
+}
+
+.btn-orange {
+    background-color: #D87D4A;
+    color: #FFFFFF;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-block;
+}
+
+.btn-black {
+    background-color: #000000;
+    color: #FFFFFF;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-block;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 120px auto;
+}
+
+.cat-card {
+    background-color: #F1F1F1;
+    border-radius: 8px;
+    text-align: center;
+    padding-bottom: 30px;
+    position: relative;
+}
+
+.cat-card img {
+    width: 160px;
+    margin-top: -80px;
+    filter: drop-shadow(0 20px 20px rgba(0,0,0,0.2));
+}
+
+.cat-card h6 {
+    margin: 15px 0;
+    font-size: 18px;
+    letter-spacing: 1.3px;
+}
+
+.cat-card a {
+    text-decoration: none;
+    color: rgba(0,0,0,0.5);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.arrow {
+    color: #D87D4A;
+    margin-left: 10px;
+}
+
+.zx9-banner {
+    background-color: #D87D4A;
+    border-radius: 8px;
+    height: 560px;
+    display: flex;
+    overflow: hidden;
+    align-items: center;
+    padding: 0 95px;
+    margin-bottom: 48px;
+    background-image: url('assets/home/desktop/pattern-circles.svg');
+    background-repeat: no-repeat;
+    background-position: left -150px bottom -150px;
+}
+
+.zx9-img img {
+    width: 410px;
+    margin-bottom: -15px;
+}
+
+.zx9-content {
+    margin-left: 138px;
+    max-width: 350px;
+}
+
+.zx9-content h2 {
+    color: #FFFFFF;
+    font-size: 56px;
+    line-height: 58px;
+    margin-bottom: 24px;
+}
+
+.zx9-content p {
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 40px;
+}
+.zx7-section {
+    background-image: url('assets/home/desktop/image-speaker-zx7.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 320px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding-left: 95px;
+    margin-bottom: 48px;
+}
+
+.zx7-content h4 {
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+}
+
+.yx1-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    height: 320px;
+    margin-bottom: 120px;
+}
+
+.yx1-image {
+    background-image: url('assets/home/desktop/image-earphones-yx1.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+}
+
+.yx1-content {
+    background-color: #F1F1F1;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 95px;
+}
+
+.yx1-content h4 {
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #000000;
+    border: 1px solid #000000;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: #000000;
+    color: #FFFFFF;
+}
+
+.best-gear {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 120px;
+}
+
+.best-gear-text {
+    max-width: 445px;
+}
+
+.best-gear-text h2 {
+    font-size: 40px;
+    line-height: 44px;
+    letter-spacing: 1.4px;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+}
+
+.highlight {
+    color: #D87D4A;
+}
+
+.best-gear-text p {
+    color: rgba(0, 0, 0, 0.5);
+    line-height: 25px;
+}
+
+.best-gear-img img {
+    width: 540px;
+    border-radius: 8px;
+}
+.footer {
+    background-color: #101010;
+    padding-bottom: 48px;
+    color: #FFFFFF;
+}
+
+.footer-accent {
+    width: 101px;
+    height: 4px;
+    background-color: #D87D4A;
+    margin-bottom: 70px;
+}
+
+.footer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 36px;
+}
+
+.footer-links {
+    display: flex;
+    list-style: none;
+    gap: 34px;
+}
+
+.footer-links a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #D87D4A;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; 
+}
+
+.footer-desc {
+    max-width: 540px;
+}
+
+.footer-desc p {
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 25px;
+    margin-bottom: 56px;
+}
+
+.copyright {
+    font-weight: 700;
+    margin-bottom: 0 !important; 
+}
+
+.footer-socials {
+    display: flex;
+    gap: 16px;
+}
+
+.footer-socials a img {
+    transition: 0.3s;
+}
+
+.footer-socials a:hover img {
+    filter: invert(54%) sepia(34%) saturate(760%) hue-rotate(338deg) brightness(91%) contrast(88%);
+}
+@media (max-width: 768px) {
+  .container {
+    max-width: 689px;
+    padding: 0 24px;
+  }
+
+  .nav-content {
+    padding: 32px 0;
+  }
+
+  .hero-section {
+    background-image: url('assets/home/tablet/image-header.jpg');
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero-info {
+    margin-left: 0;
+  }
+
+  .hero-info h1 {
+    font-size: 56px;
+  }
+
+  .zx9-banner {
+    flex-direction: column;
+    height: auto;
+    padding: 52px 0;
+    background-position: top -150px center;
+    text-align: center;
+  }
+
+  .zx9-img img {
+    width: 197px;
+    margin-bottom: 64px;
+  }
+
+  .zx9-content {
+    margin-left: 0;
+  }
+
+  .zx7-section {
+    background-image: url('assets/home/tablet/image-speaker-zx7.jpg');
+  }
+
+  .best-gear {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 63px;
+  }
+
+  .best-gear-img img {
+    width: 100%;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-socials {
+    align-self: flex-end;
+    margin-top: -20px;
+  }
+}
+
+@media (max-width: 540px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero-info h1 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .categories-grid {
+    grid-template-columns: 1fr;
+    gap: 68px;
+    margin-top: 100px;
+  }
+
+  .zx9-content h2 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .yx1-section {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .yx1-image, .yx1-content {
+    height: 200px;
+  }
+
+  .yx1-content {
+    padding-left: 24px;
+  }
+
+  .zx7-section {
+    padding-left: 24px;
+  }
+
+  .footer-header {
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .footer-desc {
+    text-align: center;
+  }
+
+  .footer-content {
+    align-items: center;
+  }
+
+  .footer-socials {
+    align-self: center;
+    margin-top: 48px;
+  }
+}
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">audiophile</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#">HOME</a></li>
+                    <li><a href="#">HEADPHONES</a></li>
+                    <li><a href="#">SPEAKERS</a></li>
+                    <li><a href="#">EARPHONES</a></li>
+                </ul>
+            </nav>
+            <div class="cart">
+                <img src="assets/shared/desktop/icon-cart.svg" alt="Cart">
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-info">
+                    <p class="overline">NEW PRODUCT</p>
+                    <h1>XX99 MARK II HEADPHONES</h1>
+                    <p class="hero-text">Experience natural, lifelike audio and exceptional build quality made for the passionate music enthusiast.</p>
+                    <a href="product-xx99-mark-two-headphones.html" class="btn-orange">SEE PRODUCT</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container categories-grid">
+            <div class="cat-card">
+                <img src="assets/shared/desktop/image-category-thumbnail-headphones.png" alt="Headphones">
+                <h6>HEADPHONES</h6>
+                <a href="#">SHOP <span class="arrow">></span></a>
+            </div>
+            <div class="cat-card">
+                <img src="assets/shared/desktop/image-category-thumbnail-speakers.png" alt="Speakers">
+                <h6>SPEAKERS</h6>
+                <a href="#">SHOP <span class="arrow">></span></a>
+            </div>
+            <div class="cat-card">
+                <img src="assets/shared/desktop/image-category-thumbnail-earphones.png" alt="Earphones">
+                <h6>EARPHONES</h6>
+                <a href="#">SHOP <span class="arrow">></span></a>
+            </div>
+        </section>
+
+        <section class="container zx9-banner">
+            <div class="zx9-img">
+                <img src="assets/home/desktop/image-speaker-zx9.png" alt="ZX9">
+            </div>
+            <div class="zx9-content">
+                <h2>ZX9 SPEAKER</h2>
+                <p>Upgrade to premium speakers that are phenomenally built to deliver truly remarkable sound.</p>
+                <a href="#" class="btn-black">SEE PRODUCT</a>
+            </div>
+        </section>
+        <section class="container zx7-section">
+            <div class="zx7-content">
+                <h4>ZX7 SPEAKER</h4>
+                <a href="#" class="btn-outline">SEE PRODUCT</a>
+            </div>
+        </section>
+
+        <section class="container yx1-section">
+            <div class="yx1-image"></div>
+            <div class="yx1-content">
+                <h4>YX1 EARPHONES</h4>
+                <a href="#" class="btn-outline">SEE PRODUCT</a>
+            </div>
+        </section>
+
+        <section class="container best-gear">
+            <div class="best-gear-text">
+                <h2>BRINGING YOU THE <span class="highlight">BEST</span> AUDIO GEAR</h2>
+                <p>Located at the heart of New York City, Audiophile is the premier store for high end headphones, earphones, speakers, and audio accessories. We have a large showroom and luxury demonstration rooms available for you to browse and experience a wide range of our products. Stop by our store to meet some of the fantastic people who make Audiophile the best place to buy your portable audio equipment.</p>
+            </div>
+            <div class="best-gear-img">
+                <img src="assets/shared/desktop/image-best-gear.jpg" alt="Person wearing headphones">
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-accent"></div>
+            
+            <div class="footer-header">
+                <div class="logo">audiophile</div>
+                <ul class="footer-links">
+                    <li><a href="#">HOME</a></li>
+                    <li><a href="#">HEADPHONES</a></li>
+                    <li><a href="#">SPEAKERS</a></li>
+                    <li><a href="#">EARPHONES</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-content">
+                <div class="footer-desc">
+                    <p>Audiophile is an all in one stop to fulfill your audio needs. We're a small team of music lovers and sound specialists who are devoted to helping you get the most out of personal audio. Come and visit our demo room - we’re open 7 days a week.</p>
+                    <p class="copyright">Copyright 2024. All Rights Reserved</p>
+                </div>
+                
+                <div class="footer-socials">
+                    <a href="#"><img src="assets/shared/desktop/icon-facebook.svg" alt="Facebook"></a>
+                    <a href="#"><img src="assets/shared/desktop/icon-twitter.svg" alt="Twitter"></a>
+                    <a href="#"><img src="assets/shared/desktop/icon-instagram.svg" alt="Instagram"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Audiophile</title>
+    <style>
+        :root {
+    --orange: #d87d4a;
+    --black: #000000;
+    --white: #ffffff;
+    --gray: #f1f1f1;
+    --border: #cfcfcf;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--gray);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.checkout-form, .summary {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.title { font-size: 32px; margin-bottom: 30px; }
+
+.section-label {
+    color: var(--orange);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.grid-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.input-group { display: flex; flex-direction: column; margin-bottom: 20px; }
+
+.full-width { grid-column: span 2; }
+
+label { font-size: 12px; font-weight: bold; margin-bottom: 8px; }
+
+input {
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus { border-color: var(--orange); }
+
+/* Payment Styles */
+.radio-group { display: flex; flex-direction: column; gap: 10px; }
+
+.radio-container {
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Summary Styles */
+.summary h3 { margin-bottom: 20px; }
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.total-price { font-weight: bold; color: var(--orange); }
+
+.btn-checkout {
+    width: 100%;
+    padding: 15px;
+    background: var(--orange);
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.btn-checkout:hover { opacity: 0.8; }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .container { grid-template-columns: 1fr; }
+    .grid-inputs { grid-template-columns: 1fr; }
+    .full-width { grid-column: span 1; }
+}
+.summary-products {
+    margin-bottom: 32px;
+}
+
+.summary-product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.product-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.prod-img {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    background: #f1f1f1;
+}
+
+.prod-name {
+    font-weight: bold;
+    font-size: 15px;
+    margin: 0;
+}
+
+.prod-price {
+    font-size: 14px;
+    opacity: 0.5;
+    margin: 0;
+}
+
+.prod-quantity {
+    font-weight: bold;
+    opacity: 0.5;
+}
+
+.calculation {
+    margin-top: 30px;
+}
+
+.grand-total {
+    margin-top: 24px;
+}
+
+.val-grand {
+    color: var(--orange);
+    font-weight: bold;
+}
+    </style>
+</head>
+<body>
+
+<main class="container">
+    <form class="checkout-form">
+        <h1 class="title">CHECKOUT</h1>
+
+        <section class="form-section">
+            <h2 class="section-label">BILLING DETAILS</h2>
+            <div class="grid-inputs">
+                <div class="input-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Alex Ward">
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="alex@mail.com">
+                </div>
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="+1 202-555-0136">
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 class="section-label">SHIPPING INFO</h2>
+            <div class="input-group full-width">
+                <label>Address</label>
+                <input type="text" placeholder="1137 Williams Avenue">
+            </div>
+            <div class="grid-inputs">
+                <div class="input-group">
+                    <label>ZIP Code</label>
+                    <input type="text" placeholder="10001">
+                </div>
+                <div class="input-group">
+                    <label>City</label>
+                    <input type="text" placeholder="New York">
+                </div>
+                <div class="input-group">
+                    <label>Country</label>
+                    <input type="text" placeholder="United States">
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 class="section-label">PAYMENT DETAILS</h2>
+            <div class="payment-methods">
+                <p class="input-label">Payment Method</p>
+                <div class="radio-group">
+                    <label class="radio-container">
+                        <input type="radio" name="payment" checked> e-Money
+                    </label>
+                    <label class="radio-container">
+                        <input type="radio" name="payment"> Cash on Delivery
+                    </label>
+                </div>
+            </div>
+        </section>
+    </form>
+        <aside class="summary">
+    <h3>SUMMARY</h3>
+
+    <div class="summary-products">
+        <div class="summary-product-item">
+            <div class="product-info">
+                <img src="assets/cart/image-xx99-mark-two-headphones.jpg" alt="product" class="prod-img">
+                <div class="prod-details">
+                    <p class="prod-name">XX99 MK II</p>
+                    <p class="prod-price">$ 2,999</p>
+                </div>
+            </div>
+            <span class="prod-quantity">x1</span>
+        </div>
+
+        <div class="summary-product-item">
+            <!-- <div class="product-info">
+                <img src="assets/cart/image-xx59-headphones.jpg" alt="product" class="prod-img">
+                <div class="prod-details">
+                    <p class="prod-name">XX59</p>
+                    <p class="prod-price">$ 899</p>
+                </div>
+            </div>
+            <span class="prod-quantity">x2</span> -->
+        </div>
+    </div>
+
+    <div class="calculation">
+        <div class="summary-item">
+            <span>TOTAL</span>
+            <span class="val">$ 5,396</span>
+        </div>
+        <div class="summary-item">
+            <span>SHIPPING</span>
+            <span class="shipping">$ 50</span>
+        </div>
+        <div class="summary-item">
+            <span>VAT (INCLUDED)</span>
+            <span class="vat">$ 1,079</span>
+        </div>
+        <div class="summary-item grand-total">
+            <span>GRAND TOTAL</span>
+            <span class="val-grand">$ 5,446</span>
+        </div>
+    </div>
+
+    <button class="btn-checkout"><a href="index.html" style="color: white; text-decoration: none;">CONTINUE & PAY</a></button>
+    </aside>
+</main>
+
+<script src="checkout.js"></script>
+</body>
+</html>

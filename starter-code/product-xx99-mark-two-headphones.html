@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audiophile - XX99 Mark II</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Manrope", sans-serif;
+      }
+      body {
+        background-color: #ffffff;
+      }
+      .container {
+        max-width: 1110px;
+        margin: 0 auto;
+      }
+
+      .navbar {
+        background-color: #101010;
+      }
+      .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 32px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .logo {
+        color: #fff;
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 34px;
+      }
+      .nav-links a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+        letter-spacing: 2px;
+        font-weight: 700;
+      }
+      .nav-links a:hover {
+        color: #d87d4a;
+      }
+
+      .go-back {
+        display: block;
+        margin: 80px 0 56px 0;
+        text-decoration: none;
+        color: rgba(0, 0, 0, 0.5);
+        font-weight: 500;
+      }
+      .product-main {
+        display: flex;
+        align-items: center;
+        gap: 125px;
+        margin-bottom: 160px;
+      }
+      .product-img-large img {
+        width: 540px;
+        border-radius: 8px;
+      }
+      .overline {
+        color: #d87d4a;
+        letter-spacing: 10px;
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+      .product-info h1 {
+        font-size: 40px;
+        line-height: 44px;
+        margin-bottom: 32px;
+      }
+      .description {
+        color: rgba(0, 0, 0, 0.5);
+        line-height: 25px;
+        margin-bottom: 32px;
+      }
+      .price {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 47px;
+      }
+
+      .add-to-cart-area {
+        display: flex;
+        gap: 16px;
+      }
+      .quantity-selector {
+        background-color: #f1f1f1;
+        width: 120px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        font-weight: 700;
+      }
+      .btn-orange {
+        background-color: #d87d4a;
+        color: #fff;
+        border: none;
+        padding: 15px 30px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .features-section {
+        display: flex;
+        gap: 125px;
+        margin-bottom: 160px;
+      }
+      .features-text {
+        flex: 2;
+      }
+      .in-the-box {
+        flex: 1;
+      }
+      .features-section h3 {
+        font-size: 32px;
+        margin-bottom: 32px;
+      }
+      .in-the-box ul {
+        list-style: none;
+      }
+      .in-the-box li {
+        margin-bottom: 8px;
+        color: rgba(0, 0, 0, 0.5);
+      }
+      .count {
+        color: #d87d4a;
+        font-weight: 700;
+        margin-right: 24px;
+      }
+
+      .product-gallery {
+        display: grid;
+        grid-template-columns: 445px 635px;
+        gap: 30px;
+        margin-bottom: 160px;
+      }
+      .gallery-left {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .product-gallery img {
+        border-radius: 8px;
+        width: 100%;
+        object-fit: cover;
+      }
+      .img-1,
+      .img-2 {
+        height: 280px;
+      }
+      .img-3 {
+        height: 592px;
+      }
+
+      .footer {
+        background-color: #101010;
+        padding-bottom: 48px;
+        color: #fff;
+        margin-top: 120px;
+      }
+      .footer-accent {
+        width: 101px;
+        height: 4px;
+        background-color: #d87d4a;
+        margin-bottom: 70px;
+      }
+      .footer-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 36px;
+      }
+      .footer-links {
+        display: flex;
+        list-style: none;
+        gap: 34px;
+      }
+      .footer-links a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .footer-desc p {
+        color: rgba(255, 255, 255, 0.5);
+        max-width: 540px;
+        line-height: 25px;
+      }
+      .footer-socials {
+        display: flex;
+        gap: 16px;
+        cursor: pointer;
+      }
+      .related-products {
+        margin-top: 160px;
+        margin-bottom: 160px;
+      }
+
+      .section-title {
+        font-size: 32px;
+        line-height: 36px;
+        letter-spacing: 1.14px;
+        text-transform: uppercase;
+        text-align: center;
+        margin-bottom: 64px;
+      }
+
+      .related-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .related-card {
+        text-align: center;
+      }
+
+      .related-img-container {
+        background-color: #f1f1f1;
+        border-radius: 8px;
+        display: block;
+        margin-bottom: 40px;
+        overflow: hidden;
+      }
+
+      .related-img-container img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+      }
+
+      .related-card h4 {
+        font-size: 24px;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+        margin-bottom: 32px;
+        color: #000000;
+      }
+
+      .related-card .btn-orange {
+        padding: 15px 30px;
+        display: inline-block;
+        background-color: #d87d4a;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        transition: background-color 0.3s;
+      }
+
+      .related-card .btn-orange:hover {
+        background-color: #fbaf85;
+      }
+      .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin: 120px auto;
+      }
+
+      .cat-card {
+        background-color: #f1f1f1;
+        border-radius: 8px;
+        text-align: center;
+        padding-bottom: 30px;
+        position: relative;
+      }
+
+      .cat-card img {
+        width: 160px;
+        margin-top: -80px;
+        filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.2));
+      }
+
+      .cat-card h6 {
+        margin: 15px 0;
+        font-size: 18px;
+        letter-spacing: 1.3px;
+      }
+
+      .cat-card a {
+        text-decoration: none;
+        color: rgba(0, 0, 0, 0.5);
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      .arrow {
+        color: #d87d4a;
+        margin-left: 10px;
+      }
+      .best-gear {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 120px;
+      }
+
+      .best-gear-text {
+        max-width: 445px;
+      }
+
+      .best-gear-text h2 {
+        font-size: 40px;
+        line-height: 44px;
+        letter-spacing: 1.4px;
+        margin-bottom: 32px;
+        text-transform: uppercase;
+      }
+
+      .highlight {
+        color: #d87d4a;
+      }
+
+      .best-gear-text p {
+        color: rgba(0, 0, 0, 0.5);
+        line-height: 25px;
+      }
+
+      .best-gear-img img {
+        width: 540px;
+        border-radius: 8px;
+      }
+
+      @media (max-width: 600px) {
+        .nav-links {
+          display: none;
+        }
+
+        .product-main {
+          flex-direction: column;
+          text-align: center;
+          gap: 40px;
+        }
+
+        .product-img-large img {
+          width: 100%;
+        }
+
+        .add-to-cart-area {
+          justify-content: center;
+        }
+
+        .product-gallery {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .gallery-left {
+          gap: 20px;
+        }
+
+        .img-1,
+        .img-2,
+        .img-3 {
+          height: auto;
+        }
+
+        .related-grid {
+          grid-template-columns: 1fr;
+          gap: 56px;
+        }
+
+        .categories-grid {
+          grid-template-columns: 1fr;
+          gap: 80px;
+          margin-top: 100px;
+        }
+
+        .footer-header {
+          flex-direction: column;
+          gap: 48px;
+        }
+
+        .footer-links {
+          flex-direction: column;
+          align-items: center;
+          gap: 16px;
+        }
+
+        .footer-content {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          gap: 48px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-content">
+        <div class="logo">audiophile</div>
+        <div>
+          <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="#">HEADPHONES</a></li>
+            <li><a href="#">SPEAKERS</a></li>
+            <li><a href="#">EARPHONES</a></li>
+          </ul>
+        </div>
+        <div class="cart">
+          <a href="checkout.html"
+            ><img src="assets/shared/desktop/icon-cart.svg" alt="Cart"
+          /></a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <a href="index.html" class="go-back">Go Back</a>
+
+      <div class="product-main">
+        <div class="product-img-large">
+          <img
+            src="assets/product-xx99-mark-two-headphones/desktop/image-product.jpg"
+            alt="XX99 Mark II"
+          />
+        </div>
+        <div class="product-info">
+          <p class="overline">NEW PRODUCT</p>
+          <h1>XX99 MARK II HEADPHONES</h1>
+          <p class="description">
+            The new XX99 Mark II headphones is the pinnacle of pristine audio.
+            It redefines your premium headphone experience by reproducing the
+            balanced depth and precision of studio-quality sound.
+          </p>
+          <p class="price">$ 2,999</p>
+
+          <div class="add-to-cart-area">
+            <div class="quantity-selector">
+              <span class="minus" style="cursor: pointer">-</span>
+              <span class="num">1</span>
+              <span class="plus" style="cursor: pointer">+</span>
+            </div>
+            <button class="btn-orange">ADD TO CART</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="features-section">
+        <div class="features-text">
+          <h3>FEATURES</h3>
+          <p>
+            Featuring a genuine leather head strap and premium earcups, these
+            headphones deliver superior comfort for those who like to enjoy
+            endless listening. It includes intuitive controls designed for any
+            situation. Whether you’re taking a business call or just in your own
+            personal space, the auto-pause and auto-resume features ensure that
+            you never miss a beat.
+          </p>
+        </div>
+        <div class="in-the-box">
+          <h3>IN THE BOX</h3>
+          <ul>
+            <li><span class="count">1x</span> Headphone Unit</li>
+            <li><span class="count">2x</span> Replacement Earcups</li>
+            <li><span class="count">1x</span> User Guide</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="product-gallery">
+        <div class="gallery-left">
+          <img
+            src="assets/product-xx99-mark-two-headphones/desktop/image-gallery-1.jpg"
+            alt=""
+            class="img-1"
+          />
+          <img
+            src="assets/product-xx99-mark-two-headphones/desktop/image-gallery-2.jpg"
+            alt=""
+            class="img-2"
+          />
+        </div>
+        <div class="gallery-right">
+          <img
+            src="assets/product-xx99-mark-two-headphones/desktop/image-gallery-3.jpg"
+            alt=""
+            class="img-3"
+          />
+        </div>
+      </div>
+      <div class="container related-products">
+        <h3 class="section-title">YOU MAY ALSO LIKE</h3>
+        <div class="related-grid">
+          <div class="related-card">
+            <picture class="related-img-container">
+              <img
+                src="assets/shared/desktop/image-xx99-mark-one-headphones.jpg"
+                alt="XX99 Mark I"
+              />
+            </picture>
+            <h4>XX99 MARK I</h4>
+            <a href="#" class="btn-orange">SEE PRODUCT</a>
+          </div>
+
+          <div class="related-card">
+            <picture class="related-img-container">
+              <img
+                src="assets/shared/desktop/image-xx59-headphones.jpg"
+                alt="XX59"
+              />
+            </picture>
+            <h4>XX59</h4>
+            <a href="#" class="btn-orange">SEE PRODUCT</a>
+          </div>
+
+          <div class="related-card">
+            <picture class="related-img-container">
+              <img
+                src="assets/shared/desktop/image-zx9-speaker.jpg"
+                alt="ZX9 Speaker"
+              />
+            </picture>
+            <h4>ZX9 SPEAKER</h4>
+            <a href="#" class="btn-orange">SEE PRODUCT</a>
+          </div>
+        </div>
+      </div>
+      <div class="container categories-grid">
+        <div class="cat-card">
+          <img
+            src="assets/shared/desktop/image-category-thumbnail-headphones.png"
+            alt="Headphones"
+          />
+          <h6>HEADPHONES</h6>
+          <a href="#">SHOP <span class="arrow">></span></a>
+        </div>
+        <div class="cat-card">
+          <img
+            src="assets/shared/desktop/image-category-thumbnail-speakers.png"
+            alt="Speakers"
+          />
+          <h6>SPEAKERS</h6>
+          <a href="#">SHOP <span class="arrow">></span></a>
+        </div>
+        <div class="cat-card">
+          <img
+            src="assets/shared/desktop/image-category-thumbnail-earphones.png"
+            alt="Earphones"
+          />
+          <h6>EARPHONES</h6>
+          <a href="#">SHOP <span class="arrow">></span></a>
+        </div>
+      </div>
+      <div class="container best-gear">
+        <div class="best-gear-text">
+          <h2>
+            BRINGING YOU THE <span class="highlight">BEST</span> AUDIO GEAR
+          </h2>
+          <p>
+            Located at the heart of New York City, Audiophile is the premier
+            store for high end headphones, earphones, speakers, and audio
+            accessories. We have a large showroom and luxury demonstration rooms
+            available for you to browse and experience a wide range of our
+            products. Stop by our store to meet some of the fantastic people who
+            make Audiophile the best place to buy your portable audio equipment.
+          </p>
+        </div>
+        <div class="best-gear-img">
+          <img
+            src="assets/shared/desktop/image-best-gear.jpg"
+            alt="Person wearing headphones"
+          />
+        </div>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-accent"></div>
+        <div class="footer-header">
+          <div class="logo">audiophile</div>
+          <ul class="footer-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="#">HEADPHONES</a></li>
+            <li><a href="#">SPEAKERS</a></li>
+            <li><a href="#">EARPHONES</a></li>
+          </ul>
+        </div>
+        <div class="footer-content">
+          <div class="footer-desc">
+            <p>
+              Audiophile is an all in one stop to fulfill your audio needs.
+              We're a small team of music lovers and sound specialists.
+            </p>
+            <p class="copyright">Copyright 2024. All Rights Reserved</p>
+          </div>
+          <div class="footer-socials">
+            <img src="assets/shared/desktop/icon-facebook.svg" alt="FB" />
+            <img src="assets/shared/desktop/icon-twitter.svg" alt="TW" />
+            <img src="assets/shared/desktop/icon-instagram.svg" alt="IG" />
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const minus = document.querySelector(".minus");
+      const plus = document.querySelector(".plus");
+      const num = document.querySelector(".num");
+      const addBtn = document.querySelector(".btn-orange");
+
+      let counter = 1;
+
+      minus.addEventListener("click", function () {
+        if (num > 1) {
+          counter--;
+          num.textContent = counter;
+        }
+      });
+      plus.addEventListener("click", function () {
+        counter++;
+        num.textContent = counter;
+      });
+
+      addBtn.addEventListener("click", function () {
+        const productData = {
+          name: "XX99 MARK II HEADPHONES",
+          price: 2999,
+          quantity: counter,
+          image:
+            "./assets/product-xx99-mark-two-headphones/desktop/image-product.jpg",
+        };
+
+        localStorage.setItem("cartItem", JSON.stringify(productData));
+
+        alert("Your item has been succesfully added to cart!");
+        window.location.href = "checkout.html";
+      });
+    </script>
+  </body>
+</html>
